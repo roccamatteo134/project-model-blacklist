@@ -1,7 +1,7 @@
 {
   "name": "paseo-project-model-blacklist",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "files": [
     "paseo-plugin.json",
     "OVERVIEW.md",
@@ -15,7 +15,8 @@
     "shared/"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postversion": "node scripts/sync-version.mjs && git add paseo-plugin.json"
   },
   "devDependencies": {
     "@getpaseo/plugin": "0.17.5",

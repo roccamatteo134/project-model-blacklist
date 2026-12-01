@@ -1,6 +1,6 @@
 {
   "id": "paseo-project-model-blacklist",
-  "name": "Project Model Blacklist",
+  "name": "Project Model Blacklist v0.1.0",
   "description": "Block models per Paseo project and protect folders from cross-project access.",
   "media": [],
   "requirements": {
