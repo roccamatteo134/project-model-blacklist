@@ -1,0 +1,8 @@
+#!/bin/sh
+# Every commit bumps the patch version and keeps the plugin display name in sync.
+# npm_lifecycle_event guards against double-bumping inside `npm version`.
+[ "$npm_lifecycle_event" = "version" ] && exit 0
+[ "$npm_lifecycle_event" = "postversion" ] && exit 0
+git rev-parse -q --verify MERGE_HEAD >/dev/null && exit 0
+npm version patch --no-git-tag-version >/dev/null || exit 1
+git add package.json paseo-plugin.json
